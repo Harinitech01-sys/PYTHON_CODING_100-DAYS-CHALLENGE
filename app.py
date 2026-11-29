@@ -393,3 +393,63 @@ plt.legend()
 # 4. Display the Chart
 plt.tight_layout()
 plt.show()
+
+# STUDENT PERFORMANCE ANALYZER
+
+students = {}
+
+n = int(input("Enter number of students: "))
+
+for i in range(n):
+
+    name = input("\nEnter student name: ")
+
+    marks = []
+
+    for j in range(3):
+        mark = int(input(f"Enter subject {j+1} mark: "))
+        marks.append(mark)
+
+    total = sum(marks)
+    average = total / 3
+
+    if average >= 90:
+        grade = "A"
+    elif average >= 75:
+        grade = "B"
+    elif average >= 50:
+        grade = "C"
+    else:
+        grade = "F"
+
+    if min(marks) >= 35:
+        status = "PASS"
+    else:
+        status = "FAIL"
+
+    students[name] = {
+        "marks": marks,
+        "total": total,
+        "average": average,
+        "grade": grade,
+        "status": status
+    }
+
+
+print("\n===== STUDENT REPORT =====")
+
+for name, details in students.items():
+
+    print("\nName:", name)
+    print("Marks:", details["marks"])
+    print("Total:", details["total"])
+    print("Average:", round(details["average"], 2))
+    print("Grade:", details["grade"])
+    print("Status:", details["status"])
+
+
+# Highest scoring student
+topper = max(students, key=lambda x: students[x]["total"])
+
+print("\nClass Topper:", topper)
+print("Highest Total:", students[topper]["total"])
