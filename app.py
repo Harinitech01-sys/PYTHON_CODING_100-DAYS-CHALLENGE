@@ -453,3 +453,4 @@ topper = max(students, key=lambda x: students[x]["total"])
 
 print("\nClass Topper:", topper)
 print("Highest Total:", students[topper]["total"])
+
